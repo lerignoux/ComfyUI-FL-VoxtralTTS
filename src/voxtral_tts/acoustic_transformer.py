@@ -164,7 +164,9 @@ class FlowMatchingAcousticTransformer(nn.Module):
         # Build 3-token sequence
         tok_acoustic = self.input_projection(x_t).unsqueeze(1)  # [B, 1, dim]
         tok_time = self.time_projection(
-            sinusoidal_time_embedding(t, self.args.dim)
+            sinusoidal_time_embedding(t, self.args.dim).to(
+                self.time_projection.weight.dtype
+            )
         ).unsqueeze(1)  # [B, 1, dim]
         tok_llm = self.llm_projection(llm_hidden).unsqueeze(1)  # [B, 1, dim]
 
